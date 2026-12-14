@@ -1,0 +1,25 @@
+# Not-My-Repos
+
+## Español
+
+Esta carpeta contiene repositorios de Github que me han sido de gran utilidad y resultaron interesantes, así que los guardo aquí como una copia de seguridad.
+
+Cada subcarpeta es una copia de un repositorio ajeno o propio, sincronizada automáticamente con su origen (`sources.txt`) cada lunes mediante GitHub Actions. Si el origen deja de estar disponible, la copia no se modifica ni se borra.
+
+| Carpeta | Origen |
+|---|---|
+| `shannon/` | https://github.com/KeygraphHQ/shannon |
+| `GitHackTools-TorghostNG/` | https://github.com/84KaliPleXon3/GitHackTools-TorghostNG |
+
+---
+
+## English
+
+This folder contains GitHub repositories that have been very useful to me and turned out to be interesting, so I keep them here as a backup copy.
+
+Each subfolder is a copy of a third-party or personal repository, automatically synced from its origin (`sources.txt`) every Monday through GitHub Actions. If the origin stops being available, the copy is neither modified nor deleted.
+
+| Folder | Origin |
+|---|---|
+| `shannon/` | https://github.com/KeygraphHQ/shannon |
+| `GitHackTools-TorghostNG/` | https://github.com/84KaliPleXon3/GitHackTools-TorghostNG |

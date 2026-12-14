@@ -1,0 +1,3 @@
+# carpeta-local|origen-upstream  (una entrada por línea; las líneas con # se ignoran)
+shannon|https://github.com/KeygraphHQ/shannon
+GitHackTools-TorghostNG|https://github.com/84KaliPleXon3/GitHackTools-TorghostNG
