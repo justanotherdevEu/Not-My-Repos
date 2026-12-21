@@ -2,7 +2,10 @@ name: Sincronizar copias con el origen
 
 on:
   schedule:
-    - cron: '17 4 * * 1'   # cada lunes 04:17 UTC
+    # Cada lunes a las 03:00 hora de Europa Central (CET/CEST, IANA Europe/Madrid).
+    # GitHub convierte la hora local y ajusta el horario de verano automáticamente.
+    - cron: '0 3 * * 1'
+      timezone: 'Europe/Madrid'
   workflow_dispatch:
 
 permissions:
