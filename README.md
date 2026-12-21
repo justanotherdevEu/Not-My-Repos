@@ -25,3 +25,12 @@ Each subfolder is a copy of a third-party or personal repository, automatically 
 | `shannon/` | https://github.com/KeygraphHQ/shannon |
 | `GitHackTools-TorghostNG/` | https://github.com/84KaliPleXon3/GitHackTools-TorghostNG |
 | `BillionMail/` | https://github.com/Billionmail/BillionMail |
+
+---
+
+## Añadir un repo nuevo / Adding a new repo
+
+- **ES:** añade una línea `carpeta|https://github.com/owner/repo` a `sources.txt`. El próximo lunes a las 03:00 (hora de Europa Central) se copia la última versión de la rama por defecto. Si quieres una nota propia en su README, crea `overlays/<carpeta>.md`.
+- **EN:** add a line `folder|https://github.com/owner/repo` to `sources.txt`. The next Monday at 03:00 (Central European Time) its default branch is copied. For a custom note in its README, create `overlays/<folder>.md`.
+
+Cada lunes el workflow también escribe `.last-sync` para mantener activo el repo (evita que GitHub desactive el cron tras 60 días sin actividad).
