@@ -6,6 +6,8 @@
 #  - Solo si el clon termina bien y trae archivos se copian los ficheros a la carpeta.
 #  - Si el origen no está disponible, la carpeta NO se toca.
 #  - Nunca se borran archivos locales (no hay --delete): solo se añaden o actualizan.
+#  - Si existe overlays/<carpeta>.md, su contenido se añade al final del README.md
+#    de la copia tras cada sincronización (así las notas propias sobreviven al cp).
 set -uo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -34,6 +36,11 @@ while IFS='|' read -r folder upstream; do
   rm -rf "$tmp/src/.git"
   mkdir -p "$ROOT/$folder"
   cp -a "$tmp/src/." "$ROOT/$folder/"
+  overlay="$ROOT/overlays/$folder.md"
+  if [[ -f "$overlay" ]]; then
+    # El cp acaba de refrescar README.md desde el origen, así que añadir aquí no duplica nada.
+    cat "$overlay" >> "$ROOT/$folder/README.md"
+  fi
   echo "Sincronizado: $folder <- $upstream"
   rm -rf "$tmp"
 done < "$SOURCES"
