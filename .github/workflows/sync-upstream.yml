@@ -20,6 +20,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # historial completo: sync.sh necesita la base común para merge
 
       - name: Sincronizar desde los orígenes
         run: bash scripts/sync.sh
@@ -33,9 +35,12 @@ jobs:
           # commit. Sin actividad durante 60 días, GitHub desactiva el cron de repos públicos.
           date -u +'%Y-%m-%dT%H:%M:%SZ' > .last-sync
           git add -A
-          if git diff --cached --quiet; then
-            echo "Sin cambios que confirmar."
+          if ! git diff --cached --quiet; then
+            git commit -m "Latido de sincronización"
+          fi
+          # Empuja también los commits que creó sync.sh (merges, restauraciones, notas).
+          if [[ -n "$(git rev-list origin/main..HEAD)" ]]; then
+            git push origin HEAD:main
           else
-            git commit -m "Sincronizar copias con los orígenes upstream"
-            git push
+            echo "Sin cambios que publicar."
           fi
