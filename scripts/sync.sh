@@ -116,7 +116,7 @@ import_folder() {
 # Trae los commits nuevos del origen bajo <carpeta>.
 merge_folder() {
   local folder="$1" up="$2" upstream="$3"
-  local overlay="$ROOT/overlays/$folder.md"
+  local overlay="$ROOT/overlays/$(basename "$folder").md"
   local prev_up; prev_up="$(git_in merge-base HEAD "$up")"
 
   if ! git_in merge -X subtree="$folder" --no-edit -q -m "Sincronizar $folder desde $upstream" "$up" >/dev/null 2>&1; then
@@ -140,7 +140,7 @@ merge_folder() {
 # Añade la nota propia al README de la carpeta si todavía no la tiene.
 apply_overlay() {
   local folder="$1"
-  local overlay="$ROOT/overlays/$folder.md"
+  local overlay="$ROOT/overlays/$(basename "$folder").md"
   local readme="$ROOT/$folder/README.md"
   [[ -f "$overlay" ]] || return 0
 
@@ -171,7 +171,8 @@ while IFS='|' read -r folder upstream; do
     continue
   fi
 
-  if [[ -n "$(git_in log -n 1 --format=%H --grep="Subtree-Import: $folder" 2>/dev/null)" ]]; then
+  # Detección por ORIGEN (no por carpeta): así mover una carpeta no obliga a reimportar.
+  if [[ -n "$(git_in log -n 1 --format=%H --fixed-strings --grep="Origen: $upstream" 2>/dev/null)" ]]; then
     merge_folder "$folder" "$up" "$upstream" || { warn "Fallo al sincronizar '$folder'."; continue; }
   else
     if ! import_folder "$folder" "$up" "$upstream"; then

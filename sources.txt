@@ -1,5 +1,5 @@
 # carpeta-local|origen-upstream  (una entrada por línea; las líneas con # se ignoran)
-shannon|https://github.com/KeygraphHQ/shannon
-GitHackTools-TorghostNG|https://github.com/84KaliPleXon3/GitHackTools-TorghostNG
-BillionMail|https://github.com/Billionmail/BillionMail
-last30days-skill|https://github.com/mvanhorn/last30days-skill
+Cybersecurity_Pentesting/shannon|https://github.com/KeygraphHQ/shannon
+Cybersecurity_Pentesting/GitHackTools-TorghostNG|https://github.com/84KaliPleXon3/GitHackTools-TorghostNG
+Marketing/BillionMail|https://github.com/Billionmail/BillionMail
+Social_Media/last30days-skill|https://github.com/mvanhorn/last30days-skill
