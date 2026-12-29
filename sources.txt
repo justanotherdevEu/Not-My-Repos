@@ -6,3 +6,5 @@ Social_Media/last30days-skill|https://github.com/mvanhorn/last30days-skill
 Marketing/sistema-skill|https://github.com/deniscorral3am/sistema-skill
 Marketing/open-reply-skill|https://github.com/deniscorral3am/open-reply-skill
 Marketing/skill-editor|https://github.com/deniscorral3am/skill-editor
+Marketing/auditoria-skill|https://github.com/deniscorral3am/auditoria-skill
+Marketing/cazaclientes-skill|https://github.com/deniscorral3am/cazaclientes-skill

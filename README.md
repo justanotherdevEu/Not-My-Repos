@@ -14,6 +14,8 @@ Cada subcarpeta es una copia de un repositorio ajeno o propio, sincronizada auto
 | `Marketing/sistema-skill/` | https://github.com/deniscorral3am/sistema-skill |
 | `Marketing/open-reply-skill/` | https://github.com/deniscorral3am/open-reply-skill |
 | `Marketing/skill-editor/` | https://github.com/deniscorral3am/skill-editor |
+| `Marketing/auditoria-skill/` | https://github.com/deniscorral3am/auditoria-skill |
+| `Marketing/cazaclientes-skill/` | https://github.com/deniscorral3am/cazaclientes-skill |
 | `Social_Media/last30days-skill/` | https://github.com/mvanhorn/last30days-skill |
 
 ---
@@ -32,6 +34,8 @@ Each subfolder is a copy of a third-party or personal repository, automatically 
 | `Marketing/sistema-skill/` | https://github.com/deniscorral3am/sistema-skill |
 | `Marketing/open-reply-skill/` | https://github.com/deniscorral3am/open-reply-skill |
 | `Marketing/skill-editor/` | https://github.com/deniscorral3am/skill-editor |
+| `Marketing/auditoria-skill/` | https://github.com/deniscorral3am/auditoria-skill |
+| `Marketing/cazaclientes-skill/` | https://github.com/deniscorral3am/cazaclientes-skill |
 | `Social_Media/last30days-skill/` | https://github.com/mvanhorn/last30days-skill |
 
 ---
