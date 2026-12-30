@@ -9,7 +9,7 @@ Cada subcarpeta es una copia de un repositorio ajeno o propio, sincronizada auto
 | Carpeta | Origen |
 |---|---|
 | `Cybersecurity_Pentesting/shannon/` | https://github.com/KeygraphHQ/shannon |
-| `Cybersecurity_Pentesting/GitHackTools-TorghostNG/` | https://github.com/84KaliPleXon3/GitHackTools-TorghostNG |
+| `Cybersecurity_Pentesting/tor-network/GitHackTools-TorghostNG/` | https://github.com/84KaliPleXon3/GitHackTools-TorghostNG |
 | `Marketing/BillionMail/` | https://github.com/Billionmail/BillionMail |
 | `Marketing/sistema-skill/` | https://github.com/deniscorral3am/sistema-skill |
 | `Marketing/open-reply-skill/` | https://github.com/deniscorral3am/open-reply-skill |
@@ -17,6 +17,10 @@ Cada subcarpeta es una copia de un repositorio ajeno o propio, sincronizada auto
 | `Marketing/auditoria-skill/` | https://github.com/deniscorral3am/auditoria-skill |
 | `Marketing/cazaclientes-skill/` | https://github.com/deniscorral3am/cazaclientes-skill |
 | `Social_Media/last30days-skill/` | https://github.com/mvanhorn/last30days-skill |
+| `Generative_and_Agentic_Artificial_Intelligence/How-to-setup-AI/llmfit/` | https://github.com/AlexsJones/llmfit |
+| `Generative_and_Agentic_Artificial_Intelligence/How-to-setup-AI/odysseus/` | https://github.com/odysseus-dev/odysseus |
+| `Generative_and_Agentic_Artificial_Intelligence/Learning_Open_Notebook_Open_source/open-notebook/` | https://github.com/lfnovo/open-notebook |
+| `Generative_and_Agentic_Artificial_Intelligence/ai-job-search/` | https://github.com/ai-job-search-dev/ai-job-search |
 
 ---
 
@@ -29,7 +33,7 @@ Each subfolder is a copy of a third-party or personal repository, automatically 
 | Folder | Origin |
 |---|---|
 | `Cybersecurity_Pentesting/shannon/` | https://github.com/KeygraphHQ/shannon |
-| `Cybersecurity_Pentesting/GitHackTools-TorghostNG/` | https://github.com/84KaliPleXon3/GitHackTools-TorghostNG |
+| `Cybersecurity_Pentesting/tor-network/GitHackTools-TorghostNG/` | https://github.com/84KaliPleXon3/GitHackTools-TorghostNG |
 | `Marketing/BillionMail/` | https://github.com/Billionmail/BillionMail |
 | `Marketing/sistema-skill/` | https://github.com/deniscorral3am/sistema-skill |
 | `Marketing/open-reply-skill/` | https://github.com/deniscorral3am/open-reply-skill |
@@ -37,6 +41,10 @@ Each subfolder is a copy of a third-party or personal repository, automatically 
 | `Marketing/auditoria-skill/` | https://github.com/deniscorral3am/auditoria-skill |
 | `Marketing/cazaclientes-skill/` | https://github.com/deniscorral3am/cazaclientes-skill |
 | `Social_Media/last30days-skill/` | https://github.com/mvanhorn/last30days-skill |
+| `Generative_and_Agentic_Artificial_Intelligence/How-to-setup-AI/llmfit/` | https://github.com/AlexsJones/llmfit |
+| `Generative_and_Agentic_Artificial_Intelligence/How-to-setup-AI/odysseus/` | https://github.com/odysseus-dev/odysseus |
+| `Generative_and_Agentic_Artificial_Intelligence/Learning_Open_Notebook_Open_source/open-notebook/` | https://github.com/lfnovo/open-notebook |
+| `Generative_and_Agentic_Artificial_Intelligence/ai-job-search/` | https://github.com/ai-job-search-dev/ai-job-search |
 
 ---
 
