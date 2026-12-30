@@ -1,0 +1,137 @@
+#!/bin/sh
+# Align the service identity and dedicated directory roots before dropping
+# privileges. Contents of mounted volumes are managed by the operator.
+set -e
+
+PUID="${PUID:-1000}"
+PGID="${PGID:-1000}"
+GOSU_BIN="$(command -v gosu)"
+PYTHON_BIN="$(command -v python)"
+
+validate_non_root_id() {
+    name="$1"
+    val="$2"
+    case "$val" in
+        ""|0*|*[!0-9]*)
+            echo "Invalid $name='$val': must be a positive base-10 integer (1..2147483647)." >&2
+            exit 1
+            ;;
+    esac
+    if [ "${#val}" -gt 10 ] || [ "$val" -gt 2147483647 ]; then
+        echo "Invalid $name='$val': root (0) and out-of-range IDs are not permitted; steady-state execution must be non-root." >&2
+        exit 1
+    fi
+}
+
+# Update a user's UID and/or primary GID via shadow-utils without letting
+# usermod recursively chown its HOME directory (/app or mounted volumes).
+usermod_no_home_walk() {
+    target_user="$1"
+    shift
+    orig_home="$(getent passwd "$target_user" | cut -d: -f6)"
+    nohome="/.odysseus-nohome-$$"
+    usermod -d "$nohome" "$target_user"
+    usermod "$@" "$target_user"
+    usermod -d "${orig_home:-/app}" "$target_user"
+}
+
+# Reuse an existing matching group/user if the host's UID/GID already
+# corresponds to one in /etc/passwd (e.g. when the image is rebuilt
+# and "odysseus" already exists at the same id). Otherwise update or create.
+if [ "$(id -u)" -eq 0 ]; then
+    validate_non_root_id PUID "$PUID"
+    validate_non_root_id PGID "$PGID"
+
+    if ! getent group "$PGID" >/dev/null 2>&1; then
+        if getent group odysseus >/dev/null 2>&1; then
+            groupmod -g "$PGID" odysseus
+        else
+            groupadd -g "$PGID" odysseus
+        fi
+    fi
+    if ! getent passwd "$PUID" >/dev/null 2>&1; then
+        if getent passwd odysseus >/dev/null 2>&1; then
+            usermod_no_home_walk odysseus -u "$PUID" -g "$PGID"
+        else
+            useradd -u "$PUID" -g "$PGID" -M -s /bin/sh -d /app odysseus
+        fi
+    fi
+
+    ODY_USER="$(getent passwd "$PUID" | cut -d: -f1)"
+    [ -z "$ODY_USER" ] && ODY_USER=odysseus
+
+    # Ensure primary GID matches PGID even when PUID already existed in
+    # /etc/passwd (for example pre-created odysseus 1000:1000 paired with
+    # existing group PGID=100 users).
+    if [ "$(id -g "$ODY_USER")" != "$PGID" ]; then
+        usermod_no_home_walk "$ODY_USER" -g "$PGID"
+    fi
+
+    # Docker-socket group plumbing for the explicit host-Docker overlay. When
+    # opted in, the socket is owned by root:<host docker gid>. Add the app user
+    # to that group and later call gosu by username so supplementary groups are
+    # retained.
+    DOCKER_SOCK="${DOCKER_SOCK:-/var/run/docker.sock}"
+    if [ "${ODYSSEUS_ENABLE_HOST_DOCKER:-}" = "true" ] && [ -S "$DOCKER_SOCK" ]; then
+        SOCK_GID="$(stat -c '%g' "$DOCKER_SOCK" 2>/dev/null || echo '')"
+        if [ -n "$SOCK_GID" ] && [ "$SOCK_GID" != "0" ]; then
+            if ! getent group "$SOCK_GID" >/dev/null 2>&1; then
+                groupadd -g "$SOCK_GID" docker_host || true
+            fi
+            SOCK_GROUP="$(getent group "$SOCK_GID" | cut -d: -f1)"
+            if [ -n "$SOCK_GROUP" ]; then
+                usermod -aG "$SOCK_GROUP" "$ODY_USER" 2>/dev/null || true
+            fi
+        fi
+    fi
+
+    "$PYTHON_BIN" -I /usr/local/bin/repair-ownership.py --uid "$PUID" --gid "$PGID"
+fi
+
+# Cookbook installs vllm/etc. via `pip install --user`, which pulls
+# nvidia-cuda-* wheels into /app/.local but does not set CUDA_HOME or
+# symlink /usr/local/cuda. vllm 0.22+ then crashes during engine init
+# when FlashInfer tries to JIT a sampler kernel ("Could not find nvcc",
+# then "CUDA compiler and toolkit headers are incompatible" on the
+# mixed cuda-nvcc 13.3 / cuda-runtime 13.0 wheel combo).
+#
+# Auto-set CUDA_HOME if a pip-installed nvcc is present, and disable the
+# FlashInfer JIT sampler — sampler only, no impact on attention path.
+# No-op when vllm isn't installed.
+#
+# Checked layouts (all are real pip-wheel install paths):
+#   nvidia/cu13        — nvidia-nvcc-cu13 (CUDA 13.x wheel style)
+#   nvidia/cu12        — nvidia-nvcc-cu12 (CUDA 12.x wheel style)
+#   nvidia/cuda_nvcc   — nvidia-cuda-nvcc-cu12 (older cu12 sub-package style)
+for cu in \
+    /app/.local/lib/python*/site-packages/nvidia/cu13 \
+    /app/.local/lib/python*/site-packages/nvidia/cu12 \
+    /app/.local/lib/python*/site-packages/nvidia/cuda_nvcc; do
+    if [ -x "$cu/bin/nvcc" ]; then
+        export CUDA_HOME="$cu"
+        break
+    fi
+done
+
+# Disable the FlashInfer JIT sampler unconditionally — it is sampler-only
+# and has no impact on the attention path, but requires nvcc + matching
+# CUDA headers at startup. Without this, vLLM crashes with "Could not find
+# nvcc" even when the GPU itself is fully visible to the container.
+export VLLM_USE_FLASHINFER_SAMPLER="${VLLM_USE_FLASHINFER_SAMPLER:-0}"
+
+# Make Cookbook-installed Python CLIs visible after `pip install --user`.
+# vLLM and helper scripts land here because /app is the non-root user's HOME.
+export PATH="/app/.local/bin:$PATH"
+
+# Setup must succeed as the service user before starting the server.
+if [ "$(id -u)" -eq 0 ]; then
+    "$GOSU_BIN" "$ODY_USER" "$PYTHON_BIN" -I /usr/local/bin/container-setup.py </dev/null
+
+    # Drop root and run the actual app. `gosu` is preferred over `su` /
+    # `sudo` because it cleans up the process tree (no extra shell layer)
+    # so signals (SIGTERM from `docker stop`) reach uvicorn directly.
+    exec "$GOSU_BIN" "$ODY_USER" "$@"
+fi
+
+"$PYTHON_BIN" -I /usr/local/bin/container-setup.py </dev/null
+exec "$@"
